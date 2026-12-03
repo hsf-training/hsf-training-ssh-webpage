@@ -56,11 +56,11 @@ local files. For example
 * on Linux when using Gnome in the file browser there is a "+ Other locations"
   in left pane at the bottom. This should bring up a "Connect to Server" field
   where you can enter any ssh host in the form `ssh://username@host/folder` and
-  gnome will let you see the files on that host. See [here](https://help.gnome.org/users/gnome-help/stable/nautilus-connect.html.en) for
+  gnome will let you see the files on that host. See [here](https://help.gnome.org/gnome-help/nautilus-connect.html) for
   more information but this works similar in other desktop environments.
 * In addition many editors or development environments have their own support to
   work on a remote machine via ssh. There is a
-  [guide on confluence](https://confluence.desy.de/x/XGJ8Cg)
+  [DESY wiki guide](https://xwiki.desy.de/xwiki/CONFLU2025/x/XGJ8Cg)
   explaining the setup for some of them.
 
 ## SSH multiplexing

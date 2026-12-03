@@ -58,7 +58,7 @@ Login to your desired server and verify that the login succeeded with the
 `hostname` command and log out again.
 ````
 
-```{note} One final thing about host keys
+````{note} One final thing about host keys
 After you connected to a server, ssh
 remembers the host key and will verify it on each connection. So you might
 see something like this:
@@ -82,6 +82,7 @@ forget the previous host key by running
 ```bash
 ssh-keygen -R <servername>
 ```
+````
 
 
 

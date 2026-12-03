@@ -22,7 +22,7 @@ latex:
 # Information about where the book exists on the web
 repository:
   url: https://github.com/hsf-training/hsf-training-ssh-webpage
-  path_to_book: ""
+  path_to_book: ssh-tutorial
   branch: gh-pages
 
 # HTML-specific settings
@@ -42,6 +42,8 @@ sphinx:
   config:
     html_theme_options:
       repository_url: https://github.com/hsf-training/hsf-training-ssh-webpage
+      repository_branch: gh-pages
+      path_to_docs: ssh-tutorial
       use_repository_button: true
       use_issues_button: true
       use_edit_page_button: true

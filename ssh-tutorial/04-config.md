@@ -66,21 +66,16 @@ login to KEKCC by just typing `ssh kekcc` and also copy files directly with
 `scp`. But you will have to enter your password two times: once, when
 connecting to the gateway server and then, when connecting to the KEKCC machine.
 
-```{note} In case of `ProxyJump` trouble
-The `ProxyJump` directive was introduced in OpenSSH 7.3. If you get an
-error message `Bad configuration option: proxyjump`, please check if
-you can update your SSH client.
-
-While we definitely recommend you to get an up-to-date system that can use
-the newer version, a quick workaround is to replace the `ProxyJump` line
-with the following (using `ProxyCommand`):
+:::{note} In case of `ProxyJump` trouble
+If you are using a very old SSH client (older than OpenSSH 7.3) and get
+`Bad configuration option: proxyjump`, consider updating your SSH client.
+As a workaround, replace the `ProxyJump` line with:
 
 ```
 ProxyCommand ssh hostname -W %h:%p
 ```
-Where `hostname` should be the server you jump through, so
-`sshcc1.kek.jp` in this example.
-```
+where `hostname` is the jump server (`sshcc1.kek.jp` in this example).
+:::
 
 ````{admonition} Exercise
 :class: tip

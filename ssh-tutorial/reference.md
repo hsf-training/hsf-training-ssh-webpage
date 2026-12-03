@@ -26,13 +26,13 @@ scp -r localdirectory username@hostname:/remote/path/
 ssh-keygen -C "Comment for your key"
 
 # Copy public key to server
-ssh-copy-id -i ~/.ssh/id_rsa username@hostname
+ssh-copy-id -i ~/.ssh/id_ed25519 username@hostname
 
 # Start ssh-agent
 eval "$(ssh-agent -s)"
 
 # Add key to ssh-agent
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 
 # List keys in ssh-agent
 ssh-add -l
@@ -83,7 +83,7 @@ Host nickname
     HostName full.hostname.com
     User yourusername
     Port 22
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
     ForwardAgent yes
     ProxyJump gateway.host.com
