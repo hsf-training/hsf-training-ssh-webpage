@@ -16,7 +16,7 @@ usually safer and more convenient than using the password directly.
 Key based login doesn't work to all servers. The most notable exception for us
 is DESY as they have a different security system called kerberos which is
 incompatible with key-based login. However, for DESY, one can obtain a
-[kerberos token](https://confluence.desy.de/x/173UBw) instead
+[kerberos token](https://xwiki.desy.de/xwiki/CONFLU2025/x/173UBw) instead
 which will have almost the same effect.
 ```
 
@@ -33,7 +33,7 @@ ssh-keygen -C "Alice's Laptop"
 ```
 
 After executing this command, it will prompt you for a file name. By default, it should offer
-`.ssh/id_rsa` in your home directory. If you do not already have a key,
+`.ssh/id_ed25519` in your home directory (or `.ssh/id_rsa` on older OpenSSH versions). If you do not already have a key,
 just choose this. This will then be your default ssh identity and, if you happen to have another one in the same directory, it will be used
 by default. Otherwise, you can choose any filename you like and you can create as
 many keys as you want, but then, you will have to manually tell ssh which one to use.
@@ -69,18 +69,19 @@ In a file with the same name as the private key but `.pub` in the end.
 
 ````{admonition} Question (optional)
 :class: tip
-The default key type is to use "rsa". What types are possible for a key?
+The default key type in modern OpenSSH is `ed25519`. What types are possible for a key?
 ```{dropdown} Hint
-Try `man ssh-keygen` or, for more information, google "ssh key types".
+Try `man ssh-keygen` or, for more information, search for "ssh key types".
 ```
 ```{dropdown} Solution
-There should be [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)),
-[DSA](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm),
+Modern OpenSSH supports [Ed25519](https://en.wikipedia.org/wiki/Curve25519),
+[RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)), and
 [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm)
-and [Ed25519](https://en.wikipedia.org/wiki/Curve25519).
-However, DSA has been found unsafe and there are some concerns about ECDSA so,
-the only real options are RSA and Ed25519. Ed25519 was added later and should
-be more secure but it is not supported on very old versions of SSH.
+(as well as hardware-backed FIDO2 variants such as `ed25519-sk`).
+Older versions also supported [DSA](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm),
+which was found unsafe and removed in OpenSSH 10.0.
+Ed25519 is recommended as the default because it is fast and secure; use RSA
+only if you need compatibility with legacy servers.
 ```
 ````
 
@@ -108,7 +109,7 @@ this file. We just have to call it for each server we want to be able to login
 with this key.
 
 ```bash
-ssh-copy-id -i ~/.ssh/id_rsa <hostname1>
+ssh-copy-id -i ~/.ssh/id_ed25519 <hostname1>
 ```
 
 ```{note} Hint
@@ -122,7 +123,7 @@ password. You should only be asked to enter the passphrase once or
 maybe not at all if you already used the key recently, since, on most machines,
 ssh will automatically remember the passphrase during the session.
 
-```{note} Hint
+````{note} Hint
 If ssh does ask you for your passphrase every time you might need to check
 or configure your `ssh-agent`, the process that remembers the keys.
 Start the ssh-agent in the background:
@@ -133,7 +134,7 @@ Now, add your private key to the ssh-agent
 ```bash
 ssh-add ~/path/to/key
 ```
-```
+````
 
 You need to repeat these steps for all machines you work from, so your laptop
 and your workstation, if you have both. Each machine you "own" should have its
@@ -160,16 +161,17 @@ identities in an "authentication agent" for easy use. They are usually added the
 first time they are used and then kept during the session. You can inspect and
 modify this list of keys with the command `ssh-add`.
 
-```{note} Note for OSX users
-On MacOSX you need to add the following lines to the configuration file to
-enable agent forwarding:
+````{note} Note for macOS users
+On macOS you can add the following lines to your `~/.ssh/config` file so that
+SSH automatically adds keys to `ssh-agent` and remembers their passphrases in
+the macOS Keychain across sessions:
 ```
 UseKeychain yes
 AddKeysToAgent yes
 ```
 (see [this note](https://developer.apple.com/library/archive/technotes/tn2449/_index.html)
 for technical details)
-```
+````
 
 ```{admonition} Key Points
 :class: tip

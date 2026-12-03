@@ -76,7 +76,7 @@ passwords or token strings so you don't need to worry in this specific case.
 ```
 
 ```{note} Weblogins
-Some organizations like DESY offer direct weblogins (e.g. [for desy](https://confluence.desy.de/x/rJetC))
+Some organizations like DESY offer direct weblogins (e.g. [for desy](https://xwiki.desy.de/xwiki/CONFLU2025/x/rJetC))
 for Jupyter notebooks so you might have an easier solution at your fingertips.
 ```
 
